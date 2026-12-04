@@ -3,5 +3,15 @@
 </script>
 
 <script type="text/javascript">
-  window.__DECA_CLIENT__01m660yqhtzep3ymw7fa87kgre.chat.setVariable('tracking_url', location.href);
+  (function setTrackingUrl(tries) {
+    var client = window.__DECA_CLIENT__01m660yqhtzep3ymw7fa87kgre;
+    if (client && client.chat) {
+      // チャットボックスの準備完了後に変数を設定します。
+      client.chat.setVariable('tracking_url', location.href);
+    } else if (tries < 100) {
+      // まだ準備できていない場合、0.1秒後に再確認します（最大10秒）。
+      setTimeout(function () { setTrackingUrl(tries + 1); }, 100);
+    }
+  })(0);
 </script>
+
